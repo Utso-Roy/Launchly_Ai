@@ -1,4 +1,5 @@
-import React, { useContext, useState } from "react";
+import SkeletonImage from "../../Components/SkeletonImage";
+import React, { useContext, useState, useEffect } from "react";
 import { Link, NavLink } from "react-router";
 import {
   FaUserCircle,
@@ -26,6 +27,14 @@ import { ImProfile } from "react-icons/im";
 const Sidebar = () => {
   const { user } = useContext(AuthContext);
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
+
+  useEffect(() => {
+    const close = (event) => {
+      if (event.key === "Escape") setIsMobileMenuOpen(false);
+    };
+    window.addEventListener("keydown", close);
+    return () => window.removeEventListener("keydown", close);
+  }, []);
 
   const { data: userRole = {} } = useQuery({
     queryKey: ["userRole", user?.email],
@@ -65,7 +74,7 @@ const Sidebar = () => {
 
   const menuSections = [
     {
-      title: "User Menu",
+      title: "Products",
       show: isUser,
       items: [
         {
@@ -124,68 +133,27 @@ const Sidebar = () => {
     },
   ];
 
-  const SidebarContent = () => (
+  const sidebarContent = (
     <>
-      {/* Header */}
-      <div className="px-6 py-5 border-b border-gray-200 dark:border-gray-700">
-        <div className="flex items-center gap-3 mb-4">
-          <div className="bg-gradient-to-br from-[#21BEDA] to-[#101960] dark:from-yellow-400 dark:to-yellow-600 p-2.5 rounded-xl shadow-lg">
-            <MdDashboard className="text-white dark:text-gray-900 text-2xl" />
-          </div>
-          <div>
-            <h2 className="text-xl font-bold text-gray-900 dark:text-white">
-              Dashboard
-            </h2>
-            <p className="text-xs text-gray-500 dark:text-gray-400">
-              Control Panel
-            </p>
-          </div>
-        </div>
-
-        {/* User Info Card */}
-        <div className="bg-gradient-to-br from-[#21BEDA]/10 to-[#101960]/10 dark:from-yellow-400/10 dark:to-yellow-600/10 rounded-xl p-4 border border-[#21BEDA]/20 dark:border-yellow-400/20">
-          <div className="flex items-center gap-3 mb-3">
-            {user?.photoURL ? (
-              <img
-                src={user.photoURL}
-                alt="User"
-                className="w-12 h-12 rounded-full border-2 border-[#21BEDA] dark:border-yellow-400 object-cover"
-              />
-            ) : (
-              <div className="w-12 h-12 rounded-full bg-gray-300 dark:bg-gray-700 flex items-center justify-center">
-                <FaUserCircle className="text-gray-600 dark:text-gray-400 text-2xl" />
-              </div>
-            )}
-            <div className="flex-1 min-w-0">
-              <p className="text-sm font-semibold text-gray-900 dark:text-white truncate">
-                {user?.displayName || "User"}
-              </p>
-              <p className="text-xs text-gray-500 dark:text-gray-400 truncate">
-                {user?.email}
-              </p>
-            </div>
-          </div>
-          <div className="flex items-center gap-2">
-            <div
-              className={`${roleBadge.color} px-3 py-1 rounded-full flex items-center gap-1.5`}
-            >
-              <span className="text-white text-xs">{roleBadge.icon}</span>
-              <span className="text-white text-xs font-semibold">
-                {roleBadge.text}
-              </span>
-            </div>
-          </div>
+      <div className="flex gap-3 items-center p-5 border-b border-gray-200 dark:border-gray-700">
+        {user?.photoURL ? <SkeletonImage src={user.photoURL} alt="" className="size-11 rounded-full object-cover" /> : <FaUserCircle size={36} />}
+        <div className="min-w-0">
+          <p className="font-semibold truncate">{user?.displayName || user?.email}</p>
+          <p className="truncate text-xs opacity-75">{user?.email}</p>
+          <span className="flex items-center gap-1 mt-1 text-xs text-cyan-800 dark:text-cyan-300">{roleBadge.icon} {roleBadge.text}</span>
         </div>
       </div>
-
       {/* Navigation */}
-      <nav className="flex-1 px-4 py-6 overflow-y-auto">
+      <nav aria-label="Dashboard" className="flex-1 px-4 py-6 overflow-y-auto">
+        <NavLink end to="/dashboard" onClick={() => setIsMobileMenuOpen(false)} className="flex items-center gap-3 px-4 py-3 rounded-xl mb-7">
+          <MdDashboard size={19} /> Overview
+        </NavLink>
         <div className="space-y-6">
           {menuSections
             .filter((section) => section.show)
             .map((section, idx) => (
               <div key={idx}>
-                <h3 className="px-4 mb-2 text-xs font-semibold text-gray-400 dark:text-gray-500 uppercase tracking-wider">
+                <h3 className="px-4 mb-2 text-xs font-semibold text-gray-600 dark:text-gray-400 uppercase tracking-wider">
                   {section.title}
                 </h3>
                 <div className="space-y-1">
@@ -197,7 +165,7 @@ const Sidebar = () => {
                       className={({ isActive }) =>
                         `flex items-center gap-3 px-4 py-3 rounded-xl transition-all duration-200 group ${
                           isActive
-                            ? "bg-[#21BEDA] dark:from-yellow-400 dark:to-yellow-600 text-white dark:text-gray-900 shadow-lg"
+                            ? "font-semibold"
                             : "text-gray-700 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-800"
                         }`
                       }
@@ -220,49 +188,27 @@ const Sidebar = () => {
         </div>
       </nav>
 
-      {/* Logout Button */}
-      <div className="px-6 py-4 border-t border-gray-200 dark:border-gray-700">
-        <Link to="/login">
-          <button className="w-full flex items-center justify-center gap-3 px-4 py-3 rounded-xl bg-red-50 dark:bg-red-900/20 text-red-600 dark:text-red-400 hover:bg-red-100 dark:hover:bg-red-900/40 transition-all duration-200 font-medium group">
-            <FiLogOut className="text-lg group-hover:translate-x-[-4px] transition-transform" />
-            <span>Logout</span>
-          </button>
-        </Link>
-      </div>
+      <Link to="/login" className="flex items-center gap-3 px-8 py-5 text-sm border-t border-gray-200 dark:border-gray-700">
+        <FiLogOut /> Sign in page
+      </Link>
     </>
   );
 
   return (
     <>
-      {/* Mobile Menu Button */}
       <button
+        aria-expanded={isMobileMenuOpen}
+        aria-controls="workspace-menu"
         onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
-        className="md:hidden fixed top-4 left-4 z-50 bg-[#21BEDA] dark:bg-yellow-400 text-white dark:text-gray-900 p-3 rounded-xl shadow-lg"
+        className="lg:hidden sticky top-16 z-40 flex items-center gap-2 w-full bg-base-100 px-4 py-3 text-sm font-semibold border-b border-gray-200 dark:border-gray-700"
       >
-        {isMobileMenuOpen ? <MdClose size={24} /> : <MdMenu size={24} />}
+        {isMobileMenuOpen ? <MdClose size={20} /> : <MdMenu size={20} />} Dashboard
       </button>
-
-      {/* Mobile Overlay */}
       {isMobileMenuOpen && (
-        <div
-          className="md:hidden fixed inset-0 bg-black/50 z-40"
-          onClick={() => setIsMobileMenuOpen(false)}
-        />
+        <div className="lg:hidden fixed inset-0 bg-black/40 z-30" onClick={() => setIsMobileMenuOpen(false)} />
       )}
-
-      {/* Sidebar */}
-      <aside
-        className={`
-          fixed md:sticky top-0 left-0 z-40
-          w-80 h-screen
-          bg-white dark:bg-gray-900 
-          shadow-2xl
-          flex flex-col
-          transition-transform duration-300
-          ${isMobileMenuOpen ? "translate-x-0" : "-translate-x-full md:translate-x-0"}
-        `}
-      >
-        <SidebarContent />
+      <aside id="workspace-menu" className={`${isMobileMenuOpen ? "flex" : "hidden"} lg:flex flex-col fixed lg:sticky top-[109px] lg:top-16 z-40 w-68 max-w-[90vw] shrink-0 h-[calc(100dvh-109px)] lg:h-[calc(100dvh-64px)] border-r border-gray-200 dark:border-gray-800 text-sm`}>
+        {sidebarContent}
       </aside>
     </>
   );

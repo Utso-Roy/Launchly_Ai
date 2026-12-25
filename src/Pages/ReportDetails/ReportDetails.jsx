@@ -1,3 +1,4 @@
+import SkeletonImage from "../../Components/SkeletonImage";
 import React from 'react';
 import { useNavigate, useParams } from 'react-router';
 import { axiosSecure } from '../../Services/products_Api/Featured_Products_Api';
@@ -23,16 +24,16 @@ const ReportDetails = () => {
 
     return (
        <div className="bg-white dark:bg-gray-800 rounded-xl shadow-md hover:shadow-xl transition-all duration-300 w-full max-w-md sm:mx-5 lg:mx-10 my-6 overflow-hidden">
-      <img
+      <SkeletonImage
         src={reportDetails?.productImage}
         alt={reportDetails?.productName}
         className="w-full h-52 object-cover"
       />
 
       <div className="p-6">
-        <h2 className="text-2xl font-bold text-gray-900 dark:text-white mb-3">
+        <h1 className="text-2xl font-bold text-gray-900 dark:text-white mb-3">
           {reportDetails?.productName}
-        </h2>
+        </h1>
 
         <div className="space-y-2 text-sm">
           <p className="text-gray-700 dark:text-gray-300">

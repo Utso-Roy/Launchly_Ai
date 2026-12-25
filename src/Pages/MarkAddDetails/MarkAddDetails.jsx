@@ -1,3 +1,4 @@
+import SkeletonImage from "../../Components/SkeletonImage";
 import React, { useContext, useEffect, useState } from "react";
 import { useParams, useNavigate } from "react-router";
 import Loading from "../../Context/Auth/Loader/Loading";
@@ -61,7 +62,7 @@ const MarkAddDetails = () => {
   if (loading) return <Loading />;
 
   return (
-    <div className="min-h-screen bg-gray-100 dark:bg-gray-900 py-10 px-4 md:px-12 lg:px-32">
+    <div className="max-w-4xl">
       <div className="max-w-3xl mx-auto bg-white dark:bg-gray-800 rounded-xl shadow-lg p-6 md:p-10">
         <button
           onClick={() => navigate(-1)}
@@ -70,15 +71,15 @@ const MarkAddDetails = () => {
           <FaArrowLeft className="mr-2" /> Back to Products
         </button>
 
-        <img
+        <SkeletonImage
           src={product?.data?.image}
           alt={product?.data?.name}
           className="w-full h-[300px] object-cover rounded mb-6"
         />
 
-        <h2 className="text-3xl font-bold text-[#21BEDA] mb-2">
+        <h1 className="text-3xl font-bold text-[#21BEDA] mb-2">
           {product?.data?.name}
-        </h2>
+        </h1>
 
         <p className="text-gray-700 dark:text-gray-300 mb-4">
           {product?.data?.description || "No description available."}

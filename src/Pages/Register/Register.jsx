@@ -85,7 +85,7 @@ const Register = () => {
   };
 
   return (
-    <div className="min-h-screen bg-base-200 dark:bg-gray-900 flex justify-center items-center px-4">
+    <div className="min-h-[calc(100svh-64px)] py-8 bg-base-200 dark:bg-gray-900 flex justify-center items-center px-4">
       <motion.div
         initial={{ opacity: 0, scale: 0.95, y: 40 }}
         animate={{ opacity: 1, scale: 1, y: 0 }}
@@ -93,7 +93,7 @@ const Register = () => {
         className="w-full max-w-5xl bg-white dark:bg-gray-800 rounded-lg shadow-lg p-6 md:p-10 flex flex-col-reverse lg:flex-row items-center gap-8"
       >
         {/* Animation */}
-        <div className="w-full lg:w-1/2 flex justify-center">
+        <div className="hidden lg:flex lg:w-1/2 justify-center">
           <Lottie
             animationData={register}
             loop={true}
@@ -103,9 +103,9 @@ const Register = () => {
 
         {/* Form */}
         <div className="w-full lg:w-1/2 flex flex-col items-center">
-          <h2 className="text-3xl font-bold text-center mb-6 text-gray-800 dark:text-white w-full">
+          <h1 className="text-3xl font-bold text-center mb-6 text-gray-800 dark:text-white w-full">
             Create Account
-          </h2>
+          </h1>
           <form onSubmit={handleRegister} className="space-y-4 w-full max-w-sm">
             <input
               type="text"

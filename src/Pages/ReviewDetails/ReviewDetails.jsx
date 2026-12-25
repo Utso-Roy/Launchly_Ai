@@ -1,3 +1,4 @@
+import SkeletonImage from "../../Components/SkeletonImage";
 import React, { useContext, useEffect, useState } from "react";
 import { Link, useParams } from "react-router";
 import { AuthContext } from "../../AuthProvider/AuthProvider";
@@ -32,11 +33,11 @@ const ReviewDetails = () => {
     );
 
   return (
-    <div className="min-h-screen  my-4 bg-gray-100 text-white p-6">
+    <div className="max-w-4xl">
       {/* Back Button */}
 
       <Link to="/dashboard/reviewQueue">
-        <button className="inline-flex items-center mb-4 cursor-pointer text-blue-400 hover:text-[#201571]">
+        <button className="inline-flex items-center mb-4 cursor-pointer text-blue-400 hover:text-gray-700 dark:text-gray-200">
           <svg
             xmlns="http://www.w3.org/2000/svg"
             className="w-5 h-5 mr-2"
@@ -56,9 +57,9 @@ const ReviewDetails = () => {
       </Link>
 
       {/* Product Card */}
-      <div className="max-w-xl mx-auto  bg-gray-50 rounded-xl shadow-lg overflow-hidden p-6 space-y-6">
+      <div className="max-w-xl mx-auto  panel overflow-hidden space-y-6">
         {/* Product Image */}
-        <img
+        <SkeletonImage
           src={product?.data?.image}
           alt={product.name}
           className="w-full max-h-[300px] object-cover rounded-lg"
@@ -66,9 +67,9 @@ const ReviewDetails = () => {
 
         {/* Product Details */}
         <div className="space-y-2">
-          <h2 className="text-2xl font-bold text-[#21BEDA]">
+          <h1 className="text-2xl font-bold text-[#21BEDA]">
             {product?.data?.name}
-          </h2>
+          </h1>
           <p className="text-[#201571]">{product?.data?.description}</p>
 
           {/* Tags */}
@@ -114,7 +115,7 @@ const ReviewDetails = () => {
 
         {/* Owner Info */}
         <div className="flex items-center gap-4 border-t border-gray-700 pt-4">
-          <img
+          <SkeletonImage
             src={product?.data?.ownerImage}
             alt={product?.data?.ownerName}
             className="w-14 h-14 rounded-full object-cover border border-blue-500"

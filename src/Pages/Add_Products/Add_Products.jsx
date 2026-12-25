@@ -1,3 +1,4 @@
+import SkeletonImage from "../../Components/SkeletonImage";
 import React, { useContext, useState } from "react";
 import { useForm } from "react-hook-form";
 import { AuthContext } from "../../AuthProvider/AuthProvider";
@@ -37,18 +38,18 @@ const Add_Products = () => {
 
 
   return (
-    <div  data-aos="zoom-in-down" data-aos-duration="2000" className="max-w-2xl  mx-8 my-3 p-8 bg-base-200 dark:bg-gray-900 rounded-lg shadow-md">
-      <h2 className="text-3xl font-semibold text-center text-[#21BEDA] mb-8">
+    <div className="panel max-w-3xl">
+      <h1 className="text-3xl font-semibold text-center text-[#21BEDA] mb-8">
         Add New Product
-      </h2>
+      </h1>
 
       <form onSubmit={handleSubmit(onSubmit)} className="space-y-6">
         {/* Product Name */}
         <div>
-          <label className="block mb-2 font-medium text-gray-700 dark:text-gray-200">
+          <label htmlFor="product-1" className="block mb-2 font-medium text-gray-700 dark:text-gray-200">
             Product Name <span className="text-red-500">*</span>
           </label>
-          <input
+          <input id="product-1"
             {...register("name", { required: "Product Name is required" })}
             type="text"
             placeholder="Enter product name"
@@ -61,10 +62,10 @@ const Add_Products = () => {
 
         {/* Product Image */}
         <div>
-          <label className="block mb-2 font-medium text-gray-700 dark:text-gray-200">
+          <label htmlFor="product-2" className="block mb-2 font-medium text-gray-700 dark:text-gray-200">
             Product Image URL <span className="text-red-500">*</span>
           </label>
-          <input
+          <input id="product-2"
             {...register("image", { required: "Image URL is required" })}
             type="url"
             placeholder="Enter image URL"
@@ -77,10 +78,10 @@ const Add_Products = () => {
 
         {/* Description */}
         <div>
-          <label className="block mb-2 font-medium text-gray-700 dark:text-gray-200">
+          <label htmlFor="product-3" className="block mb-2 font-medium text-gray-700 dark:text-gray-200">
             Description <span className="text-red-500">*</span>
           </label>
-          <textarea
+          <textarea id="product-3"
             {...register("description", {
               required: "Description is required",
             })}
@@ -95,10 +96,10 @@ const Add_Products = () => {
 
         {/* External Link */}
         <div>
-          <label className="block mb-2 font-medium text-gray-700 dark:text-gray-200">
+          <label htmlFor="product-4" className="block mb-2 font-medium text-gray-700 dark:text-gray-200">
             External Link (Optional)
           </label>
-          <input
+          <input id="product-4"
             {...register("externalLink", {
               pattern: {
                 value: /^(https?:\/\/)?[\w.-]+\.[a-z]{2,}.*$/i,
@@ -116,10 +117,10 @@ const Add_Products = () => {
 
         {/* Tags Input (Simple text input) */}
         <div>
-          <label className="block mb-2 font-medium text-gray-700 dark:text-gray-200">
+          <label htmlFor="product-5" className="block mb-2 font-medium text-gray-700 dark:text-gray-200">
             Tags (comma separated)
           </label>
-          <input
+          <input id="product-5"
             type="text"
             value={tags}
             onChange={(e) => setTags(e.target.value)}
@@ -135,7 +136,7 @@ const Add_Products = () => {
           </legend>
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6 items-center">
             <div className="flex flex-col items-center">
-              <img
+              <SkeletonImage
                 src={user?.photoURL || "https://i.ibb.co/ZVGf7Vn/user.png"}
                 alt="Owner"
                 className="w-20 h-20 rounded-full mb-2 border-2 border-[#21BEDA]"
@@ -146,26 +147,26 @@ const Add_Products = () => {
             </div>
 
             <div>
-              <label className="block mb-1 text-gray-600 dark:text-gray-300 text-sm">
+              <label htmlFor="product-6" className="block mb-1 text-gray-600 dark:text-gray-300 text-sm">
                 Owner Name
               </label>
-              <input
+              <input id="product-6"
                 type="text"
                 value={user?.displayName || "Anonymous"}
                 readOnly
-                className="input input-bordered bg-gray-100 dark:bg-gray-800 dark:text-white cursor-not-allowed"
+                className="w-full input input-bordered bg-gray-100 dark:bg-gray-800 dark:text-white cursor-not-allowed"
               />
             </div>
 
             <div>
-              <label className="block mb-1 text-gray-600 dark:text-gray-300 text-sm">
+              <label htmlFor="product-7" className="block mb-1 text-gray-600 dark:text-gray-300 text-sm">
                 Owner Email
               </label>
-              <input
+              <input id="product-7"
                 type="email"
                 value={user?.email || "N/A"}
                 readOnly
-                className="input input-bordered bg-gray-100 dark:bg-gray-800 dark:text-white cursor-not-allowed"
+                className="w-full input input-bordered bg-gray-100 dark:bg-gray-800 dark:text-white cursor-not-allowed"
               />
             </div>
           </div>

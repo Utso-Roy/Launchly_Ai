@@ -1,3 +1,4 @@
+import SkeletonImage from "../../Components/SkeletonImage";
 import React, { useEffect, useState } from "react";
 import Loading from "../../Context/Auth/Loader/Loading";
 import { useNavigate } from "react-router";
@@ -56,10 +57,10 @@ const ReportedContent = () => {
 
   if (report.length === 0) {
     return (
-      <div className="w-full max-w-4xl my-10  mx-10 dark:bg-gray-900">
-        <h2 className="font-semibold  text-2xl text-gray-600 text-center dark:text-white">
+      <div className="panel">
+        <h1 className="font-semibold  text-2xl text-gray-600 text-center dark:text-white">
           No Reported Products Found
-        </h2>
+        </h1>
       </div>
     );
   }
@@ -73,10 +74,10 @@ const ReportedContent = () => {
     );
 
   return (
-    <div className="w-full max-w-4xl mx-auto p-4 dark:bg-gray-900">
-      <h2 className="text-2xl text-[#267DC6] font-semibold text-center mb-6 dark:text-white">
+    <div className="w-full">
+      <h1 className="text-2xl text-[#267DC6] font-semibold text-center mb-6 dark:text-white">
         Reported Products
-      </h2>
+      </h1>
       <div className="overflow-x-auto rounded-xl shadow-md border border-gray-200 dark:border-gray-700">
         <table className="min-w-full divide-y divide-gray-200 dark:divide-gray-700 text-sm md:text-base">
           <thead className="bg-base-300 dark:bg-gray-800 text-gray-800 dark:text-gray-200">
@@ -95,7 +96,7 @@ const ReportedContent = () => {
                   {index + 1}
                 </td>
                 <td className="py-3 px-4">
-                  <img
+                  <SkeletonImage
                     src={
                       item?.productImage ||
                       "https://i.ibb.co/0F3VJfp/resume.jpg"

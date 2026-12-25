@@ -1,6 +1,9 @@
+import { Link } from "react-router";
+import { ArrowRight } from "lucide-react";
+import SkeletonImage from "../../Components/SkeletonImage";
 import React from "react";
 import { Swiper, SwiperSlide } from "swiper/react";
-import { Navigation, Pagination, Autoplay } from "swiper/modules";
+import { A11y, Pagination, Autoplay } from "swiper/modules";
 import "swiper/css";
 import "swiper/css/navigation";
 import "swiper/css/pagination";
@@ -12,12 +15,12 @@ const slides = [
     subtitle: "Explore AI tools, web apps, and mobile innovations daily.",
   },
   {
-    image: "https://images.unsplash.com/photo-1498050108023-c5249f4df085",
+    image: "https://images.unsplash.com/photo-1498050108023-c5249f4df085?auto=format&fit=crop&w=1600&q=78",
     title: "Launch Your Product Today",
     subtitle: "Showcase your innovations to a global community.",
   },
   {
-    image: "https://images.unsplash.com/photo-1519389950473-47ba0277781c",
+    image: "https://images.unsplash.com/photo-1519389950473-47ba0277781c?auto=format&fit=crop&w=1600&q=78",
     title: "Stay Ahead in Technology",
     subtitle: "Follow top-rated tools and trending software launches.",
   },
@@ -25,13 +28,13 @@ const slides = [
 
 const Slider = () => {
   return (
-    <div className="w-full h-[60vh] md:h-[80vh]">
+    <div className="w-full h-[clamp(380px,55svh,560px)]">
       <Swiper
-        modules={[Navigation, Pagination, Autoplay]}
+        modules={[A11y, Pagination, Autoplay]}
         spaceBetween={0}
         slidesPerView={1}
         pagination={{ clickable: true }}
-        autoplay={{ delay: 4000 }}
+        autoplay={window.matchMedia("(prefers-reduced-motion: reduce)").matches ? false : { delay: 6500, pauseOnMouseEnter: true }}
         loop={true}
         className="h-full"
       >
@@ -39,24 +42,25 @@ const Slider = () => {
           <SwiperSlide key={index}>
             <div className="w-full h-full relative">
               {/* Image */}
-              <img
+              <SkeletonImage
                 src={slide.image}
-                alt={slide.title}
+                alt="" fetchPriority={index === 0 ? "high" : "low"}
                 className="w-full h-full object-cover"
               />
 
               {/* Black Overlay */}
-              <div className="absolute inset-0 bg-black/40"></div>
+              <div className="absolute inset-0 bg-gradient-to-r from-[#101960]/95 via-slate-950/65 to-slate-950/35"></div>
 
               {/* Text Content */}
-              <div className="absolute inset-0 flex items-center justify-center text-center px-4 md:px-20">
+              <div className="absolute inset-0 flex items-center max-w-7xl mx-auto px-6 md:px-14">
                 <div className="text-white max-w-3xl space-y-4">
-                  <h2 className="text-2xl md:text-4xl lg:text-5xl font-bold leading-tight drop-shadow-md">
+                  <h2 className="text-4xl md:text-5xl lg:text-6xl font-bold leading-tight drop-shadow-md">
                     {slide.title}
                   </h2>
                   <p className="text-sm md:text-lg lg:text-xl drop-shadow">
                     {slide.subtitle}
                   </p>
+                  <Link className="hero-action" to="/products">Explore products <ArrowRight size={18} /></Link>
                  
                 </div>
               </div>

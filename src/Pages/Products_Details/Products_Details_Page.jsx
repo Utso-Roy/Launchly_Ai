@@ -1,3 +1,4 @@
+import SkeletonImage from "../../Components/SkeletonImage";
 import React, { useContext, useState } from "react";
 import { useParams, useNavigate } from "react-router";
 import { useQuery } from "@tanstack/react-query";
@@ -45,7 +46,7 @@ const Products_Details_Page = () => {
   if (!product) {
     return (
       <div className="text-center text-red-500 mt-20">
-        <h2>Product not found.</h2>
+        <h1>Product not found.</h1>
         <button
           onClick={() => navigate(-1)}
           className="mt-4 px-4 py-2 bg-[#21BEDA] text-white rounded hover:bg-[#1ca6c0]"
@@ -129,7 +130,7 @@ const Products_Details_Page = () => {
   };
 
   return (
-    <div className="min-h-screen bg-gray-100 dark:bg-gray-900 py-10 px-4 md:px-12 lg:px-32">
+    <div className="max-w-6xl mx-auto py-8 px-4">
       <div className="max-w-3xl mx-auto bg-white dark:bg-gray-800 rounded-xl shadow-lg p-6 md:p-10">
         {/* Back Button */}
         <button
@@ -140,14 +141,14 @@ const Products_Details_Page = () => {
         </button>
 
         {/* Product Image & Info */}
-        <img
+        <SkeletonImage
           src={product.image}
           alt={product.name}
           className="w-full h-[300px] object-cover rounded mb-6"
         />
-        <h2 className="text-3xl font-bold text-[#21BEDA] mb-2">
+        <h1 className="text-3xl font-bold text-[#21BEDA] mb-2">
           {product.name}
-        </h2>
+        </h1>
         <p className="text-gray-700 dark:text-gray-300 mb-4">
           {product.description || "No description available."}
         </p>
@@ -241,7 +242,7 @@ const Products_Details_Page = () => {
                   className="p-4 bg-gray-100 dark:bg-gray-700 rounded shadow"
                 >
                   <div className="flex items-center gap-3 mb-2">
-                    <img
+                    <SkeletonImage
                       src={review.photo}
                       alt={review.name}
                       className="w-10 h-10 rounded-full"

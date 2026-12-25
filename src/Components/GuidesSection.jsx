@@ -39,7 +39,7 @@ const GuidesSection = () => {
         {guides.map((guide, idx) => (
           <div
             key={idx}
-            className="p-6 rounded-2xl shadow-lg bg-white dark:bg-gray-800 hover:shadow-xl transition-shadow  cursor-target cursor-pointer"
+            className="p-6 rounded-2xl shadow-lg bg-white dark:bg-gray-800 hover:shadow-xl transition-shadow"
             
            
           >
@@ -53,10 +53,9 @@ const GuidesSection = () => {
       </Container>
 
       <div className="mt-8 text-center"  data-aos-delay={400}>
-        <Link to="/guide">
-        <button className="px-6 py-3 border border-[#21BEDA] btn btn-outline text-[#21BEDA] hover:text-white rounded-full hover:bg-[#21BEDA] transition-colors duration-300 cursor-target cursor-pointer">
+        <Link to="/guide" className="guide-link">
           See All Guides
-        </button>
+        
         </Link>
       </div>
     </div>

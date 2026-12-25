@@ -17,9 +17,9 @@ const Guide = () => {
   return (
     <section className="bg-gray-50 dark:bg-gray-900 py-16 transition-colors duration-300">
       <div className="max-w-6xl mx-auto px-6">
-        <h2 className="text-3xl md:text-4xl font-bold text-center text-[#101960] dark:text-white mb-6">
+        <h1 className="text-3xl md:text-4xl font-bold text-center text-[#101960] dark:text-white mb-6">
           User Guides
-        </h2>
+        </h1>
         <p className="text-center text-gray-600 dark:text-gray-300 max-w-2xl mx-auto mb-12">
           Explore our easy-to-follow guides to make the most out of the platform — from getting started to becoming a power user.
         </p>

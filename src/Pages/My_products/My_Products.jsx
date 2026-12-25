@@ -1,3 +1,4 @@
+import SkeletonImage from "../../Components/SkeletonImage";
 import React, { useContext, useEffect, useState } from "react";
 import Loading from "../../Context/Auth/Loader/Loading";
 import { Typewriter } from "react-simple-typewriter";
@@ -134,8 +135,8 @@ const My_Products = () => {
   }
 
   return (
-    <div className="p-4 md:p-8 w-full max-w-4xl ">
-      <h2 className="text-3xl font-bold mb-5 text-[#101960] text-center dark:text-white">
+    <div className="w-full">
+      <h1 className="text-3xl font-bold mb-5 text-[#101960] text-center dark:text-white">
         <Typewriter
           words={["My Submitted Products"]}
           loop={Infinity}
@@ -145,7 +146,7 @@ const My_Products = () => {
           deleteSpeed={50}
           delaySpeed={1000}
         />
-      </h2>
+      </h1>
 
       {postProducts.length === 0 ? (
         <p className="text-gray-600 dark:text-gray-300">No products found.</p>
@@ -167,7 +168,7 @@ const My_Products = () => {
               {postProducts.map((product) => (
                 <tr key={product._id}>
                   <td className="px-4 py-3">
-                    <img
+                    <SkeletonImage
                       src={product?.data?.image}
                       alt={product?.data?.name}
                       className="w-12 h-12 object-cover rounded shadow"

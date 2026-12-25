@@ -61,10 +61,10 @@ const MangeUser = () => {
   }
 
   return (
-    <div className="p-4 md:p-8 max-w-7xl mx-auto">
-      <h2 className="text-2xl md:text-3xl font-bold dark:text-white text-[#23245F] text-center mb-6">
+    <div className="w-full">
+      <h1 className="text-2xl md:text-3xl font-bold dark:text-white text-[#23245F] text-center mb-6">
         Manage Users {totalUser}
-      </h2>
+      </h1>
 
       <div className="overflow-x-auto rounded-lg shadow border border-gray-200 dark:border-gray-700">
         <table className="min-w-full text-sm text-left">

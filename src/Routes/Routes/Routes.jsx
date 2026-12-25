@@ -1,35 +1,37 @@
+import { lazy } from "react";
 import { createBrowserRouter } from "react-router";
-import Error from "../../Error/Error";
+import { Suspense } from "react";
+const Error = lazy(() => import("../../Error/Error"));
 import Root from "../../Layouts/Root/Root";
 import Home from "../../Pages/Home/Home";
-import Products from "../../Pages/Products/Products";
-import Login from "../../Pages/Login/Login";
-import Register from "../../Pages/Register/Register";
+const Products = lazy(() => import("../../Pages/Products/Products"));
+const Login = lazy(() => import("../../Pages/Login/Login"));
+const Register = lazy(() => import("../../Pages/Register/Register"));
 import PrivateRoutes from "../Private/PrivateRoutes";
 import DashboardLayout from "../../Layouts/Deshbord/DashboardLayout";
-import Products_Details_Page from "../../Pages/Products_Details/Products_Details_Page";
-import My_Profile from "../../Pages/My_Profile/My_Profile";
-import My_Products from "../../Pages/My_products/My_Products";
-import Add_Products from "../../Pages/Add_Products/Add_Products";
-import ReviewQueue from "../../Pages/Review/ReviewQueue";
-import MangeCoupon from "../../Pages/ManageCoupon/MangeCoupon";
-import MangeUser from "../../Pages/ManageUser/MangeUser";
-import Statistics from "../../Pages/statisticis/Statistics";
-import ReportedContent from "../../Pages/Report/ReportedContent";
-import ReportDetails from "../../Pages/ReportDetails/ReportDetails";
-import ProductReviewSection from "../../Utils/ProductReviewSection/ProductReviewSection";
-import ReviewDetails from "../../Pages/ReviewDetails/ReviewDetails";
-import MarkAddDetails from "../../Pages/MarkAddDetails/MarkAddDetails";
-import Guide from "../../Pages/Guide";
+const Products_Details_Page = lazy(() => import("../../Pages/Products_Details/Products_Details_Page"));
+const My_Profile = lazy(() => import("../../Pages/My_Profile/My_Profile"));
+const My_Products = lazy(() => import("../../Pages/My_products/My_Products"));
+const Add_Products = lazy(() => import("../../Pages/Add_Products/Add_Products"));
+const ReviewQueue = lazy(() => import("../../Pages/Review/ReviewQueue"));
+const MangeCoupon = lazy(() => import("../../Pages/ManageCoupon/MangeCoupon"));
+const MangeUser = lazy(() => import("../../Pages/ManageUser/MangeUser"));
+const Statistics = lazy(() => import("../../Pages/statisticis/Statistics"));
+const ReportedContent = lazy(() => import("../../Pages/Report/ReportedContent"));
+const ReportDetails = lazy(() => import("../../Pages/ReportDetails/ReportDetails"));
+const ProductReviewSection = lazy(() => import("../../Utils/ProductReviewSection/ProductReviewSection"));
+const ReviewDetails = lazy(() => import("../../Pages/ReviewDetails/ReviewDetails"));
+const MarkAddDetails = lazy(() => import("../../Pages/MarkAddDetails/MarkAddDetails"));
+const Guide = lazy(() => import("../../Pages/Guide"));
 import Contact from "../../Pages/Contact";
-import Blog from "../../Pages/Blog";
-import DashboardProfile from "../../Pages/DashboardHome/DashboardProfile";
+const Blog = lazy(() => import("../../Pages/Blog"));
+const DashboardProfile = lazy(() => import("../../Pages/DashboardHome/DashboardProfile"));
 
 export const router = createBrowserRouter([
   {
     path: "/",
     element: <Root />,
-    errorElement: <Error />,
+    errorElement: <Suspense fallback={<p>Loading...</p>}><Error /></Suspense>,
     children: [
       {
         index: true,
@@ -100,7 +102,7 @@ export const router = createBrowserRouter([
         <DashboardLayout></DashboardLayout>{" "}
       </PrivateRoutes>
     ),
-    errorElement: <Error></Error>,
+    errorElement: <Suspense fallback={<p>Loading...</p>}><Error /></Suspense>,
 
     children: [
       {

@@ -1,3 +1,4 @@
+import SkeletonImage from "../../Components/SkeletonImage";
 import React, { useEffect, useState } from "react";
 import { FaArrowLeft } from "react-icons/fa";
 import { useNavigate } from "react-router";
@@ -52,9 +53,9 @@ const ProductReviewSection = () => {
         <FaArrowLeft /> Back
       </button>
 
-      <h2 className="text-2xl font-semibold mb-4 text-[#21BEDA] text-center">
+      <h1 className="text-2xl font-semibold mb-4 text-[#21BEDA] text-center">
         Product Reviews
-      </h2>
+      </h1>
 
       <table className="min-w-full divide-y divide-gray-200 dark:divide-gray-700 shadow-lg rounded-lg overflow-hidden">
         <thead className="bg-gray-100 dark:bg-gray-800">
@@ -83,7 +84,7 @@ const ProductReviewSection = () => {
               className="hover:bg-gray-50 dark:hover:bg-gray-800 transition duration-300"
             >
               <td className="px-6 py-4">
-                <img
+                <SkeletonImage
                   src={review?.photo}
                   alt="User"
                   className="w-10 h-10 rounded-full"

@@ -86,14 +86,14 @@ const MangeCoupon = () => {
   };
 
   return (
-    <div className="p-4 max-w-screen-xl mx-auto">
-      <h2 className="text-3xl font-bold mb-6 text-center text-[#1D2A9D] dark:text-white">
+    <div className="w-full">
+      <h1 className="text-3xl font-bold mb-6 text-center text-[#1D2A9D] dark:text-white">
         Manage Coupons
-      </h2>
+      </h1>
 
       <form
         onSubmit={handleSubmit}
-        className="mb-10 grid gap-4 md:grid-cols-2 lg:grid-cols-4"
+        className="panel mb-6 grid gap-4 sm:grid-cols-2 xl:grid-cols-4"
       >
         <input
           type="text"
@@ -104,7 +104,7 @@ const MangeCoupon = () => {
           className="input input-bordered w-full"
         />
         <input
-          type="date"
+          type="date" aria-label="Expiration date"
           value={formData.expiryDate}
           onChange={(e) =>
             setFormData({ ...formData, expiryDate: e.target.value })

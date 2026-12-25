@@ -1,9 +1,11 @@
+import { Search } from "lucide-react";
+import SkeletonImage from "../../Components/SkeletonImage";
 import React, { useEffect, useState, useContext } from "react";
 import { motion } from "framer-motion";
 import { FaThumbsUp } from "react-icons/fa";
 import { AuthContext } from "../../AuthProvider/AuthProvider";
 import { useNavigate } from "react-router";
-import Loading from "../../Context/Auth/Loader/Loading";
+import ProductSkeletons from "../../Components/ProductSkeletons";
 
 const Products = () => {
   const [productData, setProductData] = useState([]);
@@ -32,7 +34,7 @@ const Products = () => {
 
   const totalPages = Math.ceil(totalProducts / limit);
 
-  if (loading) return <Loading />;
+
 
   const handleUpvote = async (productId) => {
     if (!user) return navigate("/login");
@@ -75,15 +77,17 @@ const Products = () => {
   };
 
   return (
-    <div className="px-4 md:px-10 py-10   dark:bg-gray-900 min-h-screen">
-      <h2 className="text-3xl font-bold text-center text-gray-800 dark:text-white mb-8">
+    <div className="max-w-[1440px] mx-auto px-4 md:px-10 py-10   dark:bg-gray-900 min-h-screen">
+      <h1 className="text-3xl font-bold text-center text-gray-800 dark:text-white mb-8">
         All Accepted Tech Products
-      </h2>
+      </h1>
 
+      {loading ? <ProductSkeletons count={8} /> : (<>
       {/* Search */}
-      <div className="max-w-xl mx-auto mb-8">
+      <div className="relative max-w-xl mx-auto mb-8">
+        <Search aria-hidden="true" size={19} className="absolute left-4 top-1/2 -translate-y-1/2 text-[var(--muted)]" />
         <input
-          type="text"
+          type="search" aria-label="Search products"
           placeholder="Search by product name..."
           value={searchQuery}
           onChange={(e) => setSearchQuery(e.target.value)}
@@ -92,7 +96,7 @@ const Products = () => {
       </div>
 
       {/* Product Cards */}
-      <div className="grid grid-cols-1 sm:grid-cols-3 lg:grid-cols-4 gap-5">
+      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-5">
         {filteredProducts.map((product, i) => {
           const isOwner = user?.uid === product.ownerId;
           const hasVoted = product.upvotedUsers.includes(user?.uid);
@@ -102,21 +106,19 @@ const Products = () => {
               key={product._id}
               initial={{ opacity: 0, y: 30 }}
               animate={{ opacity: 1, y: 0 }}
-              whileHover={{ y: -8, scale: 1.02 }}
-              transition={{ delay: i * 0.1, duration: 0.4 }}
-              className=" hover:shadow-[#21BEDA] rounded-xl p-4 bg-base-200 dark:bg-gray-800 shadow-lg cursor-pointer transition-all"
+              whileHover={{ y: -3 }}
+              transition={{ delay: Math.min(i, 5) * 0.04, duration: 0.4 }}
+              className="panel product-card"
             >
-              <img
-                src={product.image}
+              <SkeletonImage loading="lazy" decoding="async" src={product.image}
                 alt={product.name}
-                className="w-full h-40 object-cover rounded mb-3"
+                className="product-preview mb-4"
               />
-              <h3
-                className="text-xl font-semibold cursor-pointer text-[#21BEDA] hover:underline"
-                onClick={() => handleClick(product._id)}
-              >
-                {product.name}
-              </h3>
+              <h3 className="font-semibold">
+                    <button type="button" className="text-left hover:underline" onClick={() => handleClick(product._id)}>
+                      {product.name}
+                    </button>
+                  </h3>
               <div className="flex flex-wrap gap-2 my-2">
                 {product?.tags?.map((tag, i) => (
                   <span
@@ -148,7 +150,7 @@ const Products = () => {
       </div>
 
       {/* Pagination Buttons */}
-      <div className="mt-10 flex justify-center">
+      <div className="mt-10 flex overflow-x-auto justify-start sm:justify-center">
         <div className="join">
           {[...Array(totalPages).keys()].map((pg) => (
             <button
@@ -163,6 +165,7 @@ const Products = () => {
           ))}
         </div>
       </div>
+      </>)}
     </div>
   );
 };

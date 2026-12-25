@@ -5,16 +5,16 @@ import Footer from '../../Components/Footer/Footer';
 
 const Root = () => {
   return (
-    <div>
-      <Navbar></Navbar>
-      <div className='md:mt-16 sm:mt-16 mt-18'>
-        
-      <Outlet></Outlet>
-      <Footer></Footer>
-</div>
-
-
-    </div>
+    <>
+      <a className="skip-link" href="#content">Skip to content</a>
+      <Navbar />
+      <main id="content" tabIndex={-1} className="site pt-16">
+        <React.Suspense fallback={<p role="status">Loading page...</p>}>
+          <Outlet />
+        </React.Suspense>
+      </main>
+      <Footer />
+    </>
   );
 };
 

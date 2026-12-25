@@ -45,7 +45,7 @@ const Faq = () => {
           Frequently Asked Questions
         </motion.h2>
 
-        <div className="space-y-4 ">
+        <div className="max-w-3xl mx-auto space-y-3 ">
           {faqs.map((faq, index) => (
             <motion.div
               key={index}
@@ -55,6 +55,7 @@ const Faq = () => {
               className="bg-white rounded-2xl dark:bg-gray-800 shadow cursor-target cursor-pointer"
             >
               <button
+                aria-expanded={openIndex === index}
                 onClick={() => toggleFaq(index)}
                 className="flex items-center justify-between cursor-pointer w-full p-5 text-left"
               >

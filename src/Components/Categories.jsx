@@ -30,12 +30,13 @@ const Categories = () => {
       <Container>
 
         <div className="overflow-hidden relative w-full">
-        <div className="marquee flex">
+        <div className="marquee flex w-max">
           {scrollingCategories.map((cat, idx) => (
             <div
               key={idx}
-              className="cursor-pointer flex flex-col items-center justify-center min-w-[12rem] h-40 mx-4 rounded-2xl shadow-lg text-white hover:scale-105 transition-transform duration-300"
-              style={{ backgroundColor: cat.color }}
+              aria-hidden={idx >= categories.length}
+              className="category flex flex-col items-center justify-center min-w-[12rem] h-40 mx-4 rounded-2xl shadow-lg text-white hover:scale-105 transition-transform duration-300"
+              style={{ "--category": cat.color }}
             >
               <div className="text-4xl mb-3">{cat.icon}</div>
               <h3 className="text-lg font-semibold">{cat.name}</h3>

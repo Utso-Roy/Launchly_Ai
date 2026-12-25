@@ -1,7 +1,6 @@
 import React, { useContext } from 'react';
 import { Link, NavLink } from 'react-router';
-import Roket  from '../../assets/Roket.json'
-import Lottie from 'lottie-react';
+import { Rocket } from "lucide-react";
 import { AuthContext } from '../../AuthProvider/AuthProvider';
 import Container from '../../Container/Container';
 const Footer = () => {
@@ -64,16 +63,9 @@ const {user} =useContext(AuthContext)
 
         {/* Logo / Name */}
         <div>
-           <div className="flex items-center ">
-            <p className="text-[1.4rem] text-[#21BEDA] font-semibold">Launchly</p>
-            <div className="w-9 h-9">
-              <Lottie
-                animationData={Roket}
-                loop={true}
-                className="w-full h-full"
-              />
-            </div>
-          </div>
+           <Link to="/" className="inline-flex items-center gap-2 text-xl font-semibold mb-3">
+            <Rocket className="text-[#21BEDA]" /> Launchly
+          </Link>
           <p className="text-sm text-gray-300">
             Discover and share the latest tech products.
           </p>
@@ -94,7 +86,7 @@ const {user} =useContext(AuthContext)
         {/* Call to Action */}
         <div>
           <h3 className="text-xl font-semibold mb-3">Stay Updated</h3>
-          <button className="bg-[#21BEDA] cursor-pointer hover:bg-cyan-400 transition text-white px-4  py-2 rounded-lg text-sm">
+          <button className="bg-[#21BEDA] cursor-pointer hover:bg-cyan-400 transition text-[#101960] font-semibold px-4  py-2 rounded-lg text-sm">
             Subscribe Now
           </button>
         </div>

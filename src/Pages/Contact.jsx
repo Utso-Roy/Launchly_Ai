@@ -3,7 +3,7 @@ import { FiMail, FiPhone, FiMapPin } from "react-icons/fi";
 import { toast } from "react-toastify";
 import Container from "../Container/Container";
 
-const Contact = () => {
+const Contact = ({ Heading = "h1" }) => {
   
     
     const handleSubmit = () => {
@@ -15,11 +15,11 @@ const Contact = () => {
       <Container>
         {/* Heading */}
         <div className="text-center mb-12">
-          <h2
+          <Heading
             className="text-4xl md:text-5xl font-bold text-[#1c398e] dark:text-white mb-4 relative inline-block"
           >
             Get In Touch
-          </h2>
+          </Heading>
           <p
             className="text-lg text-gray-600 dark:text-gray-300 mt-6 max-w-2xl mx-auto"
           >

@@ -1,15 +1,13 @@
+import SkeletonImage from "../../Components/SkeletonImage";
+import { Rocket } from "lucide-react";
 import React, { useContext, useEffect, useState } from "react";
 import { Link, useNavigate } from "react-router";
 import { IoIosSunny, IoMdLogOut } from "react-icons/io";
 import { LuMoonStar } from "react-icons/lu";
 import { NavLink } from "react-router";
-import { Button } from "@mui/material";
 import { AuthContext } from "../../AuthProvider/AuthProvider";
 import { toast } from "react-toastify";
-import Lottie from "lottie-react";
-import Roket from "../../assets/Roket.json";
 import { MdDashboard } from "react-icons/md";
-import Container from "../../Container/Container";
 const Navbar = () => {
   const [theme, setTheme] = useState(localStorage.getItem("theme") || "light");
   const { user, logOut, setUser } = useContext(AuthContext);
@@ -100,22 +98,22 @@ const Navbar = () => {
   
       
        <div
-      className={` shadow-sm fixed top-0 left-0 right-0 z-50  px-4 ${
+      className={` shadow-sm fixed top-0 left-0 right-0 z-50 px-2 sm:px-6 ${
         theme === "dark" ? "bg-[#1e2939] text-white" : "bg-[#101960] text-white"
       }`}
     >
     
         
-      <Container>
+      <nav aria-label="Primary">
         
 
-         <div className="navbar max-w-7xl mx-auto">
+         <div className="navbar h-16 p-0 max-w-[1536px] mx-auto">
         
 
-         <div className="navbar-start ">
+         <div className="navbar-start w-auto lg:w-1/2">
         {/* Mobile Dropdown Menu */}
         <div className="dropdown">
-          <div tabIndex={0} role="button" className="btn btn-ghost lg:hidden">
+          <button type="button" aria-label="Site menu" className="btn px-2 btn-ghost lg:hidden">
             <svg
               xmlns="http://www.w3.org/2000/svg"
               className="h-5 w-5"
@@ -130,24 +128,17 @@ const Navbar = () => {
                 d="M4 6h16M4 12h8m-8 6h16"
               />
             </svg>
-          </div>
+          </button>
           <ul
             tabIndex={0}
-            className="menu menu-sm dropdown-content mt-3 z-[1] p-2 shadow bg-base-100 text-black rounded-box w-52"
+            className="menu menu-sm dropdown-content mt-3 z-[1] p-2 shadow bg-base-100 text-base-content rounded-box w-52"
           >
             {navLinks}
           </ul>
         </div>
-        <div className="flex items-center ">
-          <p className="text-[1.4rem] text-[#21BEDA] font-semibold">Launchly</p>
-          <div className="w-9 h-9">
-            <Lottie
-              animationData={Roket}
-              loop={true}
-              className="w-full h-full"
-            />
-          </div>
-        </div>
+        <Link to="/" className="flex items-center gap-2 text-lg sm:text-xl font-semibold tracking-tight">
+          <Rocket className="text-[#21BEDA] hidden sm:block" /> Launchly
+        </Link>
       </div>
 
       {/* Navbar Center */}
@@ -156,10 +147,10 @@ const Navbar = () => {
       </div>
 
       {/* Navbar End */}
-      <div className="navbar-end gap-3">
+      <div className="navbar-end ml-auto gap-2">
         <button
-          onClick={toggleTheme}
-          className="btn btn-circle btn-sm bg-[#21BEDA] text-white  dark:bg-gray-800 dark:text-yellow-300 dark:hover:bg-[#21BEDA] transition"
+          aria-label="Toggle color theme" onClick={toggleTheme}
+          className="btn btn-circle btn-sm bg-white/10 border-0 text-white  dark:bg-gray-800 dark:text-yellow-300 dark:hover:bg-[#21BEDA] transition"
         >
           {theme === "light" ? (
             <LuMoonStar size={20} />
@@ -169,18 +160,16 @@ const Navbar = () => {
         </button>
         {user ? (
           <div className="dropdown dropdown-end">
-            <div
-              tabIndex={0}
-              role="button"
+            <button type="button" aria-label="Account menu"
               className="btn   btn-ghost btn-circle avatar"
             >
-              <div className="w-10 rounded-full">
-                <img alt="User Avatar" src={user?.photoURL} />
+              <div className="size-10 overflow-hidden rounded-full">
+                <SkeletonImage className="size-full object-cover" alt="" src={user?.photoURL} />
               </div>
-            </div>
+            </button>
 <ul
   tabIndex={0}
-  className="menu menu-sm dropdown-content mt-3 z-[1] p-2 shadow bg-base-200 text-[#21BEDA] rounded-box w-52"
+  className="menu menu-sm dropdown-content mt-3 z-[1] p-2 shadow bg-base-100 text-base-content rounded-box w-52"
 >
   <li className="dark:text-[#21BEDA]">
     <span>
@@ -210,28 +199,13 @@ const Navbar = () => {
 
           </div>
         ) : (
-          <Link to="/login">
-            <Button
-              variant="contained"
-              sx={{
-                backgroundColor: "#21BEDA",
-                "&:hover": {
-                  backgroundColor: "#1BAFC8",
-                },
-                color: "white",
-                borderRadius: "6px",
-                px: 2,
-              }}
-            >
-              Sign In
-            </Button>
-          </Link>
+          <Link to="/login" className="rounded-lg bg-[#21BEDA] px-3 py-2 text-sm font-semibold text-[#101960] hover:bg-cyan-300 whitespace-nowrap">Sign In</Link>
         )}
       </div>
     
       </div>
       
-     </Container>
+     </nav>
 
 
     </div>

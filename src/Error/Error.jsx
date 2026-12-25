@@ -11,12 +11,12 @@ const Error = () => {
       </div>
 
       {/* Heading */}
-      <h1 className="text-2xl sm:text-3xl md:text-4xl font-bold text-gray-800 dark:text-white mb-3">
+      <h1 className="text-2xl sm:text-3xl md:text-4xl font-bold text-white mb-3">
         404 - Page Not Found
       </h1>
 
       {/* Subheading */}
-      <p className="text-base sm:text-lg text-gray-600 dark:text-gray-300 mb-6 max-w-xl">
+      <p className="text-base sm:text-lg text-gray-200 mb-6 max-w-xl">
         Oops! The page you’re looking for doesn’t exist or has been moved.
       </p>
 

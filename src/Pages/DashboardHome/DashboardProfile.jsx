@@ -1,3 +1,4 @@
+import SkeletonImage from "../../Components/SkeletonImage";
 import React, { useContext } from "react";
 import { AuthContext } from "../../AuthProvider/AuthProvider";
 import { useQuery } from "@tanstack/react-query";
@@ -22,35 +23,26 @@ const DashboardProfile = () => {
   const moderator = userRole?.role === "moderator";
 
   return (
-    <div className="dark:bg-gray-950 min-h-screen p-4 md:p-8">
+    <div className="max-w-4xl">
       {/* Profile Heading */}
-      <h2
-        className="text-3xl font-bold text-center text-[#21BEDA] dark:text-white mb-8"
-        data-aos="zoom-in-down"
-        data-aos-duration="2000"
-      >
-        My Profile
-      </h2>
+      <h1>My profile</h1>
 
       {/* Profile Content */}
-      <div
-        data-aos="zoom-in-down"
-        data-aos-duration="2000"
-        className="grid grid-cols-1 md:grid-cols-2 gap-8 bg-white dark:bg-gray-900  shadow-[#a5d8e1] p-6 rounded-lg shadow-lg"
+      <div className="panel grid sm:grid-cols-[180px_1fr] gap-7 items-center"
       >
         {/* Profile Image */}
         <div className="flex justify-center items-center">
-          <img
+          <SkeletonImage
             src={user?.photoURL || "https://i.ibb.co/ZVGf7Vn/user.png"}
             alt="User"
-            className="w-36 h-36 object-cover rounded-full border-2 border-[#21BEDA] shadow"
+            className="w-28 h-28 object-cover rounded-full border-2 border-[#21BEDA] shadow"
           />
         </div>
 
         {/* User Info */}
         <div className="space-y-2">
           <div>
-            <h3 className="text-[#1D2A9D] my-2 flex items-center gap-1">
+            <h3 className="text-cyan-800 dark:text-cyan-300 my-2 flex items-center gap-1">
               {isAdmin && (
                 <>
                   <MdOutlineAdminPanelSettings className="text-xl" />{" "}

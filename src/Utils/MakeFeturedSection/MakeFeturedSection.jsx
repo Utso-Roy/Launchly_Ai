@@ -1,3 +1,4 @@
+import SkeletonImage from "../../Components/SkeletonImage";
 import React, { useContext, useEffect, useState } from "react";
 import { motion } from "framer-motion";
 import { useNavigate } from "react-router";
@@ -78,7 +79,7 @@ const MakeFeaturedSection = () => {
                 transition={{ delay: i * 0.1, duration: 0.4, type: "spring" }}
                 className="border-2 border-[#21BEDA] rounded-xl p-4 bg-white dark:bg-gray-900 cursor-pointer shadow-md transition-all"
               >
-                <img
+                <SkeletonImage
                   src={product?.data?.image}
                   alt={product?.data?.name}
                   className="w-full h-40 object-cover rounded mb-3"

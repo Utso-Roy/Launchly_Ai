@@ -1,3 +1,4 @@
+import SkeletonImage from "../../Components/SkeletonImage";
 import React from "react";
 import { motion } from "framer-motion";
 import { FaUsers, FaCheckCircle } from "react-icons/fa";
@@ -41,10 +42,10 @@ const ExtraSections = () => {
             </ul>
           </div>
           <div className="flex items-center justify-center">
-            <img
+            <SkeletonImage
               src="https://i.ibb.co/Xf1yx4Lk/tech-enthusiast.jpg"
               alt="Why Choose Us"
-              className="w-full md:w-96 rounded-2xl shadow-xl hover:scale-105 transition-transform duration-500"
+              className="aspect-[4/3] object-cover w-full md:w-96 rounded-2xl shadow-xl hover:scale-105 transition-transform duration-500"
             />
           </div>
         </div>

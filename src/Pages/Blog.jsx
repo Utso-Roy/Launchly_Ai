@@ -97,9 +97,9 @@ const Blog = () => {
     <section className="bg-gray-50 dark:bg-gray-900 py-16 transition-colors duration-300">
       <div className="max-w-7xl mx-auto px-6">
         {/* Heading */}
-        <h2 className="text-3xl md:text-4xl font-bold text-center text-[#101960] dark:text-white mb-6">
+        <h1 className="text-3xl md:text-4xl font-bold text-center text-[#101960] dark:text-white mb-6">
           Latest Blog Articles
-        </h2>
+        </h1>
         <p className="text-center text-gray-600 dark:text-gray-300 max-w-2xl mx-auto mb-12">
           Stay updated with the latest insights, tips, and tutorials from our expert team. Each article covers productivity, marketing, AI tools, community building, and personal branding.
         </p>

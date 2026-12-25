@@ -1,3 +1,4 @@
+import SkeletonImage from "../../Components/SkeletonImage";
 import React, { useContext } from "react";
 import { useQuery } from "@tanstack/react-query";
 import { FaThumbsUp } from "react-icons/fa";
@@ -5,7 +6,7 @@ import { AuthContext } from "../../AuthProvider/AuthProvider";
 import { useNavigate } from "react-router";
 import { motion } from "framer-motion";
 import { axiosSecure } from "../../Services/products_Api/Featured_Products_Api";
-import Loading from "../../Context/Auth/Loader/Loading";
+import ProductSkeletons from "../../Components/ProductSkeletons";
 import Container from "../../Container/Container";
 
 const TrendingProducts = () => {
@@ -38,9 +39,9 @@ const TrendingProducts = () => {
     <section className="my-10 ">
       <Container>
         {isLoading ? (
-          <Loading />
+          <ProductSkeletons />
         ) : (
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4">
             {trending.map((product, i) => {
               const isOwner = user?.uid === product.ownerId;
               const hasVoted = product.upvotedUsers?.includes(user?.uid);
@@ -50,20 +51,18 @@ const TrendingProducts = () => {
                   key={product._id}
                   initial={{ opacity: 0, y: 30 }}
                   animate={{ opacity: 1, y: 0 }}
-                  whileHover={{ y: -8, scale: 1.03 }}
-                  transition={{ delay: i * 0.1, duration: 0.4, type: "spring" }}
-                  className="hover:shadow-[#8ed1dc] rounded-xl p-4 bg-base-200 dark:bg-gray-900 shadow-md hover:shadow-lg transition-all"
+                  whileHover={{ y: -3 }}
+                  transition={{ delay: Math.min(i, 5) * 0.04, duration: 0.4, type: "spring" }}
+                  className="panel product-card"
                 >
-                  <img
-                    src={product.image}
+                  <SkeletonImage loading="lazy" decoding="async" src={product.image}
                     alt={product.name}
-                    className="w-full h-40 object-cover rounded mb-3"
+                    className="product-preview mb-4"
                   />
-                  <h3
-                    className="text-xl font-semibold text-[#21BEDA] cursor-pointer hover:underline"
-                    onClick={() => navigate(`/products/${product._id}`)}
-                  >
-                    {product.name}
+                  <h3 className="font-semibold">
+                    <button type="button" className="text-left hover:underline" onClick={() => navigate(`/products/${product._id}`)}>
+                      {product.name}
+                    </button>
                   </h3>
 
                   <div className="flex flex-wrap gap-2 my-2">

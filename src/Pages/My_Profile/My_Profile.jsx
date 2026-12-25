@@ -1,3 +1,4 @@
+import SkeletonImage from "../../Components/SkeletonImage";
 import React, { useContext, useState } from "react";
 import { AuthContext } from "../../AuthProvider/AuthProvider";
 import { Elements } from "@stripe/react-stripe-js";
@@ -24,23 +25,23 @@ const My_Profile = () => {
   };
 
   return (
-    <div className="   dark:bg-gray-950 ">
+    <div className="max-w-4xl">
       
 
       {/* Profile Content */}
-      <main className="flex-1 p-4 md:p-8 max-w-5xl  ">
-        <div data-aos="zoom-in-down" data-aos-duration="2000">
-          <h2 className="text-3xl font-bold text-center text-[#21BEDA] dark:text-white mb-8">
+      <section>
+        <div>
+          <h1 className="text-3xl font-bold text-center text-[#21BEDA] dark:text-white mb-8">
             My Profile
-          </h2>
+          </h1>
         
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-8 bg-white dark:bg-gray-900 border border-[#21BEDA] p-6 rounded-lg shadow-lg">
+          <div className="panel grid sm:grid-cols-[180px_1fr] gap-7 items-center">
             {/* Profile Image */}
             <div className="flex justify-center items-center">
-              <img
+              <SkeletonImage
                 src={user?.photoURL || "https://i.ibb.co/ZVGf7Vn/user.png"}
                 alt="User"
-                className="w-36 h-36 object-cover rounded-full border-2 border-[#21BEDA] shadow"
+                className="w-28 h-28 object-cover rounded-full border-2 border-[#21BEDA] shadow"
               />
             </div>
 
@@ -125,7 +126,7 @@ const My_Profile = () => {
             </div>
           </dialog>
         )}
-      </main>
+      </section>
     </div>
   );
 };

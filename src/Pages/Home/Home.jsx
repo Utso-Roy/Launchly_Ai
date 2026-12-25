@@ -1,3 +1,4 @@
+import SkeletonImage from "../../Components/SkeletonImage";
 import React, { useContext } from "react";
 import Slider from "../../Components/BennarSlider/Slider";
 import { useQuery } from "@tanstack/react-query";
@@ -10,7 +11,7 @@ import { GiStarFormation } from "react-icons/gi";
 import { IoMdTrendingUp } from "react-icons/io";
 import TrendingProducts from "../../Components/Tranding_products/TrendingProducts";
 import ExtraSections from "../../Components/ExtraSection/ExtraSections";
-import Loading from "../../Context/Auth/Loader/Loading";
+import ProductSkeletons from "../../Components/ProductSkeletons";
 import MakeFeaturedSection from "../../Utils/MakeFeturedSection/MakeFeturedSection";
 import Categories from "../../Components/Categories";
 import CouponSlider from "../../Components/CouponSlider/CouponSlider";
@@ -47,7 +48,7 @@ const Home = () => {
     }
   };
 
-  console.log(products)
+
 
   const featured = products
     ?.filter((item) => item.isFeatured)
@@ -57,7 +58,8 @@ const Home = () => {
   return (
     <div>
       {/* Slider */}
-      <div className="my-2">
+      <div className="hero-wrap">
+        <h1 className="sr-only">Discover tech products on Launchly</h1>
         <Slider />
       </div>
 
@@ -71,11 +73,11 @@ const Home = () => {
         </h2>
 
         {isLoading ? (
-          Loading()
+          <Container><ProductSkeletons /></Container>
         ) : (
             <Container>
               
-              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
             {featured.map((product, i) => {
               const isOwner = user?.uid === product.ownerId;
               const hasVoted = product.upvotedUsers.includes(user?.uid);
@@ -85,20 +87,18 @@ const Home = () => {
                   key={product._id}
                   initial={{ opacity: 0, y: 30 }}
                   animate={{ opacity: 1, y: 0 }}
-                  whileHover={{ y: -8, scale: 1.03 }}
-                  transition={{ delay: i * 0.1, duration: 0.4, type: "spring" }}
-                  className=" hover:shadow-[#9dcbd3] rounded-xl p-4 bg-base-200 dark:bg-gray-900 cursor-pointer shadow-lg transition-all"
+                  whileHover={{ y: -3 }}
+                  transition={{ delay: Math.min(i, 5) * 0.04, duration: 0.4, type: "spring" }}
+                  className="panel product-card"
                 >
-                  <img
-                    src={product.image}
+                  <SkeletonImage loading="lazy" decoding="async" src={product.image}
                     alt={product.name}
-                    className="w-full h-40 object-cover rounded mb-3"
+                    className="product-preview mb-4"
                   />
-                  <h3
-                    className="text-xl font-semibold text-[#21BEDA] cursor-pointer hover:underline"
-                    onClick={() => navigate(`/products/${product._id}`)}
-                  >
-                    {product.name}
+                  <h3 className="font-semibold">
+                    <button type="button" className="text-left hover:underline" onClick={() => navigate(`/products/${product._id}`)}>
+                      {product.name}
+                    </button>
                   </h3>
 
                   <div className="flex flex-wrap gap-2 my-2">
@@ -148,7 +148,7 @@ const Home = () => {
       >
         <h2 className="text-3xl flex items-center justify-center  font-bold text-center text-[#101960] dark:text-white mb-8">
           <IoMdTrendingUp size={40} color="#f3d60f" />
-          Trending Products Section
+          Trending Products
         </h2>
           <TrendingProducts></TrendingProducts>
       </section>
@@ -188,7 +188,7 @@ const Home = () => {
       </section>
 
       <section>
-        <Contact></Contact>
+        <Contact Heading="h2"></Contact>
       </section>
     </div>
   );

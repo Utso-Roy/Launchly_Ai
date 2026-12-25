@@ -129,11 +129,11 @@ const ReviewQueue = () => {
   }
 
   return (
-    <div className="p-4 overflow-x-auto bg-white dark:bg-gray-900 min-h-screen">
-      <h2 className="text-2xl text-center font-bold mb-4 text-[#201571] dark:text-white">
+    <div className="w-full">
+      <h1 className="text-2xl text-center font-bold mb-4 text-[#201571] dark:text-white">
         Product Review Queue
-      </h2>
-      <table className="table min-w-[800px] mx-auto text-gray-800 dark:text-white">
+      </h1>
+      <div className="overflow-x-auto"><table className="table min-w-[800px] mx-auto text-gray-800 dark:text-white">
         <thead>
           <tr className="bg-gray-200 dark:bg-gray-700">
             <th>Product Name</th>
@@ -206,7 +206,7 @@ const ReviewQueue = () => {
             </tr>
           ))}
         </tbody>
-      </table>
+      </table></div>
     </div>
   );
 };
