@@ -65,7 +65,7 @@ const Home = () => {
 
       {/* Featured Products */}
       <section
-        className="my-10"
+        className="my-10 "
       >
         <h2 className="text-3xl flex items-center justify-center  font-bold text-center text-[#101960] dark:text-white mb-8">
           <GiStarFormation color="#f3d60f" />
@@ -77,7 +77,7 @@ const Home = () => {
         ) : (
             <Container>
               
-              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
+              <div className="grid grid-cols-1  sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
             {featured.map((product, i) => {
               const isOwner = user?.uid === product.ownerId;
               const hasVoted = product.upvotedUsers.includes(user?.uid);

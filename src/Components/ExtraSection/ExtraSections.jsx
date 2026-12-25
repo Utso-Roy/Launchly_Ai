@@ -14,7 +14,7 @@ const ExtraSections = () => {
         initial={{ opacity: 0, y: 50 }}
         whileInView={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.7 }}
-        className=" dark:bg-gray-800 p-8 md:p-16 rounded-xl shadow-md"
+        className=" dark:bg-gray-800 p-8 bg-white md:p-16 rounded-xl shadow-md"
       >
         <h2 className="text-3xl md:text-4xl font-bold text-center text-[#101960] dark:text-white mb-8">
           Why Tech Enthusiasts Choose Launchly?
